@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malik Uzair Mk Login</title>
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:radial-gradient(circle at top,#243b75,#030611 75%);
+  color:white;
+}
+
+.login {
+  width:100%;
+  max-width:400px;
+  padding:35px 28px;
+  text-align:center;
+  border-radius:25px;
+  background:#ffffff0c;
+  border:1px solid #ffffff30;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 40px #007bff40;
+}
+
+.logo {
+  font-size:55px;
+  font-weight:bold;
+  color:#ffd45c;
+  text-shadow:0 0 25px #ffbf00;
+}
+
+h1 {
+  margin:15px 0 10px;
+}
+
+p {
+  color:#aabbdc;
+  margin-bottom:25px;
+}
+
+label {
+  display:block;
+  text-align:left;
+  margin:15px 0 8px;
+  font-size:14px;
+}
+
+input {
+  width:100%;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #ffffff30;
+  outline:none;
+  background:#ffffff10;
+  color:white;
+  font-size:15px;
+}
+
+input:focus {
+  border-color:#00d9ff;
+}
+
+button {
+  width:100%;
+  padding:16px;
+  margin-top:25px;
+  border:none;
+  border-radius:12px;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(100deg,#00bfff,#693cff);
+  box-shadow:0 0 20px #007bff55;
+  transition:.3s;
+}
+
+button:hover {
+  transform:scale(1.04);
+}
+
+#error {
+  color:#ff6464;
+  margin-top:15px;
+  font-size:13px;
+}
+
+.footer {
+  margin-top:25px;
+  font-size:11px;
+  color:#7185ad;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login">
+
+  <div class="logo">♛ MK ♛</div>
+
+  <h1>WELCOME BACK!</h1>
+
+  <p>Login to Malik Uzair Mk</p>
+
+  <form id="loginForm">
+
+    <label>Username</label>
+    <input type="text" id="username"
+    placeholder="Enter username" required>
+
+    <label>Password</label>
+    <input type="password" id="password"
+    placeholder="Enter password" required>
+
+    <button type="submit">LOGIN NOW →</button>
+
+    <div id="error"></div>
+
+  </form>
+
+  <div class="footer">
+    © 2026 Malik Uzair Mk
+  </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const username =
+    document.getElementById("username").value;
+
+  const password =
+    document.getElementById("password").value;
+
+  if(username === "Malik" && password === "12345") {
+
+    window.location.href = "menu.html";
+
+  } else {
+
+    document.getElementById("error").innerText =
+      "Wrong Username or Password!";
+
+  }
+});
+</script>
+
+</body>
+</html>

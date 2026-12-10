@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK Design Academy</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+ margin:0;
+ padding:20px 14px;
+ min-height:100vh;
+ background:#120000;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+/* RUBY RED ANIMATED GALAXY */
+#galaxyCanvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ pointer-events:none;
+}
+
+.aurora{
+ position:fixed;
+ inset:-40%;
+ z-index:0;
+ pointer-events:none;
+ filter:blur(65px);
+ opacity:.7;
+}
+
+.aurora span{
+ position:absolute;
+ width:65vw;
+ height:65vw;
+ border-radius:50%;
+ animation:auroraMove 15s ease-in-out infinite alternate;
+}
+
+.aurora span:nth-child(1){
+ background:radial-gradient(circle,#a0000099,transparent 70%);
+ top:5%;left:-10%;
+}
+
+.aurora span:nth-child(2){
+ background:radial-gradient(circle,#ff000066,transparent 70%);
+ right:-10%;top:30%;
+ animation-delay:-5s;
+}
+
+.aurora span:nth-child(3){
+ background:radial-gradient(circle,#68000088,transparent 70%);
+ left:20%;bottom:-10%;
+ animation-delay:-9s;
+}
+
+@keyframes auroraMove{
+ 0%{transform:translate(0,0) scale(.8);}
+ 50%{transform:translate(12vw,8vh) scale(1.2);}
+ 100%{transform:translate(-8vw,-10vh) scale(1);}
+}
+
+.bg-light{
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background:linear-gradient(
+  125deg,transparent 25%,#ff000018 50%,transparent 75%
+ );
+ background-size:250% 250%;
+ animation:lightSweep 9s linear infinite;
+}
+
+@keyframes lightSweep{
+ from{background-position:0% 0%}
+ to{background-position:250% 250%}
+}
+
+/* MAIN CONTAINER */
+.container{
+ max-width:480px;
+ margin:25px auto;
+ padding:22px 17px;
+ position:relative;
+ z-index:2;
+ background:rgba(40,0,0,.76);
+ border:1px solid #ff303088;
+ border-radius:22px;
+ box-shadow:0 0 35px #d0000045,
+ inset 0 0 20px #ff000012;
+ backdrop-filter:blur(12px);
+}
+
+/* PROFILE */
+.profile{
+ position:absolute;
+ top:15px;
+ right:15px;
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ border:2px solid #ff3030;
+ overflow:hidden;
+ cursor:pointer;
+ box-shadow:0 0 18px #ff0000;
+ z-index:5;
+}
+
+.profile img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+h1{
+ color:#ff6666;
+ font-size:27px;
+ margin-top:55px;
+ text-shadow:0 0 10px #ff0000,0 0 25px #c00000;
+}
+
+.subtitle{
+ color:#ffaaaa;
+ letter-spacing:2px;
+ font-size:13px;
+}
+
+/* COURSE BUTTONS */
+.course{
+ display:block;
+ width:100%;
+ position:relative;
+ margin:22px 0;
+ padding:19px 12px;
+ text-decoration:none;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ border-radius:12px;
+ background:linear-gradient(
+  100deg,#380000,#a00000,#650000
+ );
+ border:1px solid #ff4444;
+ box-shadow:0 0 10px #e00000,
+ inset 0 0 15px #ff333325;
+ transition:.3s;
+ cursor:pointer;
+ overflow:hidden;
+}
+
+.course::before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:-100%;
+ width:60%;
+ height:100%;
+ background:linear-gradient(
+  90deg,transparent,#ffffff45,transparent
+ );
+ transform:skewX(-25deg);
+ transition:.6s;
+ pointer-events:none;
+}
+
+.course:hover::before{left:150%;}
+
+.course:hover{
+ transform:scale(1.025);
+ box-shadow:0 0 15px #ff3333,0 0 35px #c00000;
+}
+
+.course:active{transform:scale(.97);}
+
+.name{
+ display:block;
+ font-size:10px;
+ color:#ffb5b5;
+ margin-top:9px;
+ letter-spacing:2px;
+}
+
+.count{
+ display:block;
+ font-size:12px;
+ color:#fff;
+ margin-top:10px;
+}
+
+/* NAMEPLATE */
+.mk-nameplate{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ width:100%;
+ min-height:52px;
+ margin-top:15px;
+ padding:7px 3px;
+ background:transparent;
+ border:2px solid #ff3030;
+ border-radius:10px;
+ box-shadow:0 0 15px #ff0000;
+ pointer-events:none;
+}
+
+.mk-name{
+ color:#ffc0c0;
+ font-size:clamp(14px,4vw,19px);
+ font-weight:900;
+ font-style:italic;
+ letter-spacing:1px;
+ white-space:nowrap;
+ text-shadow:0 0 8px #ff3030,0 0 20px #c00000;
+}
+
+.crown{
+ font-size:25px;
+ filter:grayscale(1) sepia(1) saturate(5) hue-rotate(315deg);
+ animation:crownGlow 2s infinite alternate;
+}
+
+.side-lines{
+ display:flex;
+ gap:4px;
+ align-items:center;
+}
+
+.side-lines i{
+ display:block;
+ width:5px;
+ height:21px;
+ background:#ff3030;
+ transform:skew(-25deg);
+ box-shadow:0 0 10px #ff0000;
+}
+
+@keyframes crownGlow{
+ from{transform:scale(1)}
+ to{transform:scale(1.15);}
+}
+
+/* PROFILE POPUP */
+.profile-panel{
+ display:none;
+ margin-top:22px;
+ padding:20px;
+ background:#350000;
+ border:1px solid #ff3030;
+ border-radius:15px;
+ box-shadow:0 0 20px #ff000055;
+}
+
+.profile-panel img{
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ border:3px solid #ff3030;
+ object-fit:cover;
+}
+
+.profile-panel h2{color:#ff6666;}
+
+.close-btn{
+ padding:11px 22px;
+ border:1px solid #ff4444;
+ border-radius:9px;
+ background:linear-gradient(90deg,#780000,#c00000);
+ color:white;
+ margin-top:12px;
+ cursor:pointer;
+}
+
+.footer{
+ color:#ff9999;
+ font-size:10px;
+ letter-spacing:3px;
+ margin-top:25px;
+}
+
+/* WHATSAPP MENU */
+.mk-wa-menu{
+ position:fixed;
+ right:15px;
+ bottom:20px;
+ z-index:9999;
+ font-family:Arial,sans-serif;
+}
+
+.mk-wa-toggle{
+ width:58px;
+ height:58px;
+ border:2px solid #ff3030;
+ border-radius:50%;
+ background:linear-gradient(135deg,#d00000,#780000);
+ color:white;
+ font-size:27px;
+ cursor:pointer;
+ box-shadow:0 0 20px #ff0000;
+}
+
+.mk-wa-options{
+ display:none;
+ position:absolute;
+ bottom:70px;
+ right:0;
+ width:205px;
+ padding:12px;
+ border:1px solid #ff3030;
+ border-radius:15px;
+ background:#350000;
+ box-shadow:0 0 22px #ff000066;
+}
+
+.mk-wa-options.show{display:block;}
+
+.mk-wa-options a{
+ display:block;
+ padding:13px 10px;
+ margin:7px 0;
+ border-radius:10px;
+ text-align:center;
+ text-decoration:none;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(90deg,#780000,#c00000);
+ border:1px solid #ff3030;
+}
+
+.mk-wa-options a:hover{
+ box-shadow:0 0 12px #ff3030;
+}
+
+.mk-wa-title{
+ color:#ff7777;
+ text-align:center;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+
+@media(max-width:380px){
+ .container{padding:18px 12px;}
+ .course{font-size:14px;}
+ .side-lines i{width:4px;}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .aurora span,.bg-light,.crown{animation:none;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<canvas id="galaxyCanvas"></canvas>
+
+<div class="aurora">
+ <span></span>
+ <span></span>
+ <span></span>
+</div>
+
+<div class="bg-light"></div>
+
+<div class="container">
+
+<!-- PROFILE -->
+<div class="profile" onclick="toggleProfile()">
+<img src="https://i.pravatar.cc/150?img=12" alt="Profile">
+</div>
+
+<h1>🎨 DESIGN ACADEMY</h1>
+<p class="subtitle">CHOOSE YOUR COURSE</p>
+
+<!-- CANVA -->
+<a class="course"
+ href="https://www.canva.com/design-school/"
+ data-id="canva" target="_blank" rel="noopener">
+
+🖌️ Canva Designing
+<span class="name">BY MALIK UZAIR MK</span>
+<span class="count">Clicks: <b>0</b></span>
+
+<div class="mk-nameplate">
+ <div class="side-lines"><i></i><i></i><i></i></div>
+ <span class="crown">👑</span>
+ <span class="mk-name">Malik Uzair Mk</span>
+ <div class="side-lines"><i></i><i></i><i></i></div>
+</div>
+</a>
+
+<!-- PHOTOSHOP -->
+<a class="course"
+ href="https://www.adobe.com/learn/photoshop"
+ data-id="photoshop" target="_blank" rel="noopener">
+
+📸 Photoshop Course
+<span class="name">BY MALIK UZAIR MK</span>
+<span class="count">Clicks: <b>0</b></span>
+
+<div class="mk-nameplate">
+ <div class="side-lines"><i></i><i></i><i></i></div>
+ <span class="crown">👑</span>
+ <span class="mk-name">Malik Uzair Mk</span>
+ <div class="side-lines"><i></i><i></i><i></i></div>
+</div>
+</a>
+
+<!-- ILLUSTRATOR -->
+<a class="course"
+ href="https://www.adobe.com/learn/illustrator"
+ data-id="illustrator" target="_blank" rel="noopener">
+
+✏️ Illustrator Course
+<span class="name">BY MALIK UZAIR MK</span>
+<span class="count">Clicks: <b>0</b></span>
+
+<div class="mk-nameplate">
+ <div class="side-lines"><i></i><i></i><i></i></div>
+ <span class="crown">👑</span>
+ <span class="mk-name">Malik Uzair Mk</span>
+ <div class="side-lines"><i></i><i></i><i></i></div>
+</div>
+</a>
+
+<!-- ADOBE -->
+<a class="course"
+ href="https://www.adobe.com/learn"
+ data-id="adobe" target="_blank" rel="noopener">
+
+✨ Adobe Learning
+<span class="name">BY MALIK UZAIR MK</span>
+<span class="count">Clicks: <b>0</b></span>
+
+<div class="mk-nameplate">
+ <div class="side-lines"><i></i><i></i><i></i></div>
+ <span class="crown">👑</span>
+ <span class="mk-name">Malik Uzair Mk</span>
+ <div class="side-lines"><i></i><i></i><i></i></div>
+</div>
+</a>
+
+<!-- PROFILE PANEL -->
+<div class="profile-panel" id="profilePanel">
+<img src="https://i.pravatar.cc/150?img=12" alt="Profile">
+<h2>Malik Uzair Mk</h2>
+<p>👑 Academy Owner</p>
+<p>🎨 Graphic Design Academy</p>
+<button class="close-btn" onclick="toggleProfile()">
+Close Profile
+</button>
+</div>
+
+<div class="footer">
+👑 MALIK UZAIR MK • DESIGN • CREATE • GROW
+</div>
+
+</div>
+
+<!-- WHATSAPP MENU -->
+<div class="mk-wa-menu">
+
+ <div class="mk-wa-options" id="mkWaOptions">
+
+  <div class="mk-wa-title">MALIK UZAIR MK</div>
+
+  <a href="https://chat.whatsapp.com/DEMO-GROUP-LINK"
+     target="_blank" rel="noopener">
+   Join WhatsApp Group
+  </a>
+
+  <a href="https://wa.me/923167546016"
+     target="_blank" rel="noopener">
+   Contact on WhatsApp
+  </a>
+
+  <a href="https://wa.me/923167546016"
+     target="_blank" rel="noopener">
+   Dark Hunter
+  </a>
+
+ </div>
+
+ <button class="mk-wa-toggle"
+ onclick="document.getElementById('mkWaOptions').classList.toggle('show')">
+ ☰
+ </button>
+
+</div>
+
+<script>
+
+// COURSE CLICK COUNTERS
+document.querySelectorAll(".course").forEach(button=>{
+
+ const key="mk_design_"+button.dataset.id;
+ const display=button.querySelector("b");
+
+ display.textContent=localStorage.getItem(key)||0;
+
+ button.addEventListener("click",()=>{
+
+  let count=Number(localStorage.getItem(key)||0)+1;
+
+  localStorage.setItem(key,count);
+  display.textContent=count;
+
+ });
+
+});
+
+// PROFILE POPUP
+function toggleProfile(){
+
+ const panel=document.getElementById("profilePanel");
+
+ panel.style.display=
+ panel.style.display==="block"?"none":"block";
+
+}
+
+// RED GALAXY PARTICLES
+const canvas=document.getElementById("galaxyCanvas");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+let width,height;
+
+function resizeCanvas(){
+
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+
+ width=window.innerWidth;
+ height=window.innerHeight;
+
+ canvas.width=width*dpr;
+ canvas.height=height*dpr;
+
+ canvas.style.width=width+"px";
+ canvas.style.height=height+"px";
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+
+ createParticles();
+}
+
+function createParticles(){
+
+ particles=[];
+
+ const total=Math.min(75,Math.max(30,Math.floor(width/6)));
+
+ for(let i=0;i<total;i++){
+
+  particles.push({
+   x:Math.random()*width,
+   y:Math.random()*height,
+   size:Math.random()*1.8+.4,
+   speedX:(Math.random()-.5)*.45,
+   speedY:Math.random()*.55+.12,
+   alpha:Math.random()*.7+.2
+  });
+
+ }
+}
+
+function drawGalaxy(){
+
+ ctx.clearRect(0,0,width,height);
+
+ particles.forEach(p=>{
+
+  p.x+=p.speedX;
+  p.y-=p.speedY;
+
+  if(p.y<-5){
+   p.y=height+5;
+   p.x=Math.random()*width;
+  }
+
+  if(p.x<-5)p.x=width+5;
+  if(p.x>width+5)p.x=-5;
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+  ctx.fillStyle="rgba(255,30,30,"+p.alpha+")";
+  ctx.shadowBlur=12;
+  ctx.shadowColor="#ff0000";
+  ctx.fill();
+  ctx.shadowBlur=0;
+
+ });
+
+ requestAnimationFrame(drawGalaxy);
+}
+
+window.addEventListener("resize",resizeCanvas);
+
+resizeCanvas();
+drawGalaxy();
+
+</script>
+
+</body>
+</html>

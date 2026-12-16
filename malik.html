@@ -3,696 +3,455 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MK Design Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALIK UZAIR MK</title>
 
 <style>
 *{
- box-sizing:border-box;
-}
-
-html{
- min-height:100%;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
 }
 
 body{
- margin:0;
- padding:20px 14px;
- min-height:100vh;
- background:#020817;
- font-family:Arial,sans-serif;
- color:white;
- text-align:center;
- overflow-x:hidden;
+    min-height:100vh;
+    background:linear-gradient(135deg,#10051e,#210b3b,#090d29);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow-x:hidden;
+    padding:25px 12px;
 }
 
-/* NEW ANIMATED GALAXY BACKGROUND */
-
-#galaxyCanvas{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- z-index:0;
- pointer-events:none;
+/* FLOATING HEARTS BACKGROUND */
+#hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
 }
 
-.aurora{
- position:fixed;
- inset:-40%;
- z-index:0;
- pointer-events:none;
- overflow:hidden;
- filter:blur(65px);
- opacity:.7;
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:#ff4fbd;
+    font-size:22px;
+    opacity:0;
+    animation:floatHeart linear infinite;
+    text-shadow:0 0 15px #ff36b9;
 }
 
-.aurora span{
- position:absolute;
- width:65vw;
- height:65vw;
- border-radius:50%;
- animation:auroraMove 15s ease-in-out infinite alternate;
+@keyframes floatHeart{
+    0%{
+        transform:translateY(0) rotate(0deg) scale(.7);
+        opacity:0;
+    }
+    15%{opacity:.8;}
+    80%{opacity:.7;}
+    100%{
+        transform:translateY(-110vh) rotate(360deg) scale(1.5);
+        opacity:0;
+    }
 }
 
-.aurora span:nth-child(1){
- background:radial-gradient(circle,#075bff88,transparent 70%);
- top:5%;
- left:-10%;
+/* MAIN CARD */
+.main-card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:430px;
+    padding:30px 22px;
+    text-align:center;
+    border-radius:28px;
+    background:rgba(25,12,48,.88);
+    border:2px solid rgba(200,100,255,.5);
+    box-shadow:0 0 35px rgba(170,50,255,.3);
+    animation:cardFloat 4s ease-in-out infinite;
 }
 
-.aurora span:nth-child(2){
- background:radial-gradient(circle,#00eaff66,transparent 70%);
- right:-10%;
- top:30%;
- animation-delay:-5s;
+@keyframes cardFloat{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-9px);}
 }
 
-.aurora span:nth-child(3){
- background:radial-gradient(circle,#4433ff66,transparent 70%);
- left:20%;
- bottom:-10%;
- animation-delay:-9s;
-}
-
-@keyframes auroraMove{
- 0%{
-  transform:translate(0,0) scale(.8) rotate(0deg);
- }
- 50%{
-  transform:translate(12vw,8vh) scale(1.2) rotate(90deg);
- }
- 100%{
-  transform:translate(-8vw,-10vh) scale(1) rotate(180deg);
- }
-}
-
-.bg-light{
- position:fixed;
- inset:0;
- z-index:0;
- pointer-events:none;
- background:
- linear-gradient(125deg,transparent 25%,#00d9ff09 50%,transparent 75%);
- background-size:250% 250%;
- animation:lightSweep 9s linear infinite;
-}
-
-@keyframes lightSweep{
- from{background-position:0% 0%}
- to{background-position:250% 250%}
-}
-
-/* CONTENT */
-
-.container{
- max-width:480px;
- margin:25px auto;
- padding:22px 17px;
- position:relative;
- z-index:2;
- background:rgba(5,18,48,.68);
- border:1px solid #00d9ff88;
- border-radius:22px;
- box-shadow:
- 0 0 35px #008cff45,
- inset 0 0 20px #00d9ff12;
- backdrop-filter:blur(12px);
-}
-
-/* PROFILE */
-
-.profile{
- position:absolute;
- top:15px;
- right:15px;
- width:48px;
- height:48px;
- border-radius:50%;
- border:2px solid #00eaff;
- overflow:hidden;
- cursor:pointer;
- box-shadow:0 0 18px #00cfff;
- z-index:5;
-}
-
-.profile img{
- width:100%;
- height:100%;
- object-fit:cover;
+.logo{
+    width:95px;
+    height:95px;
+    margin:0 auto 17px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    font-weight:bold;
+    background:linear-gradient(135deg,#ff36b9,#843cff,#00d9ff);
+    box-shadow:0 0 25px #a23cff;
 }
 
 h1{
- color:#a5f3ff;
- font-size:27px;
- margin-top:55px;
- text-shadow:0 0 10px #00d9ff,0 0 25px #087bff;
+    font-size:25px;
+    margin-bottom:10px;
+    letter-spacing:1px;
 }
 
 .subtitle{
- color:#9bdfff;
- letter-spacing:2px;
- font-size:13px;
+    color:#d8c8f5;
+    font-size:14px;
+    margin-bottom:25px;
 }
 
-/* COURSE BUTTONS */
-
-.course{
- display:block;
- width:100%;
- position:relative;
- margin:22px 0;
- padding:19px 12px;
- text-decoration:none;
- color:white;
- font-size:16px;
- font-weight:bold;
- border-radius:12px;
- background:linear-gradient(
-  100deg,#071b50,#075c9e,#063b75
- );
- border:1px solid #00eaff;
- box-shadow:
-  0 0 10px #00cfff,
-  inset 0 0 15px #00eaff25;
- transition:.3s;
- cursor:pointer;
- overflow:hidden;
+/* COMMON BUTTON STYLE */
+.action-btn{
+    position:relative;
+    overflow:hidden;
+    display:block;
+    width:100%;
+    padding:15px;
+    margin:13px 0;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:15px;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    text-decoration:none;
+    cursor:pointer;
+    box-shadow:0 6px 0 rgba(0,0,0,.35),
+               0 9px 18px rgba(0,0,0,.3);
+    transition:.25s;
 }
 
-.course::before{
- content:"";
- position:absolute;
- top:0;
- left:-100%;
- width:60%;
- height:100%;
- background:linear-gradient(
-  90deg,transparent,#ffffff45,transparent
- );
- transform:skewX(-25deg);
- transition:.6s;
- pointer-events:none;
+.action-btn:hover{
+    transform:translateY(-4px);
+    filter:brightness(1.18);
+    box-shadow:0 9px 0 rgba(0,0,0,.3),
+               0 0 22px rgba(255,255,255,.25);
 }
 
-.course:hover::before{
- left:150%;
+.action-btn:active{
+    transform:translateY(3px);
+    box-shadow:0 2px 0 rgba(0,0,0,.3);
 }
 
-.course:hover{
- transform:scale(1.025);
- box-shadow:0 0 15px #00eaff,0 0 35px #087bff;
+.action-btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:70%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+    transform:skewX(-25deg);
+    transition:.6s;
 }
 
-.course:active{
- transform:scale(.97);
+.action-btn:hover::before{
+    left:150%;
 }
 
-.name{
- display:block;
- font-size:10px;
- color:#a9edff;
- margin-top:9px;
- letter-spacing:2px;
+.color1{background:linear-gradient(135deg,#ff2878,#ff743d);}
+.color2{background:linear-gradient(135deg,#713bff,#bd36ff);}
+.color3{background:linear-gradient(135deg,#007bff,#00d9ff);}
+.color4{background:linear-gradient(135deg,#00a878,#42e69a);}
+.color5{background:linear-gradient(135deg,#e43db6,#863cff);}
+
+/* MENU BUTTON */
+.menu-button{
+    position:fixed;
+    top:15px;
+    right:15px;
+    width:auto;
+    z-index:10;
+    padding:13px 19px;
+    margin:0;
 }
 
-.count{
- display:block;
- font-size:12px;
- color:#fff;
- margin-top:10px;
+/* POPUP */
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:rgba(0,0,0,.8);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
 }
 
-/* NAMEPLATE */
-
-.mk-nameplate{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:9px;
- width:100%;
- min-height:52px;
- margin-top:15px;
- padding:7px 3px;
- background:transparent;
- border:2px solid #00eaff;
- border-radius:10px;
- box-shadow:0 0 15px #00bfff;
- pointer-events:none;
+.popup{
+    width:100%;
+    max-width:350px;
+    padding:27px 22px;
+    text-align:center;
+    border-radius:23px;
+    background:linear-gradient(145deg,#26103e,#100c29);
+    border:1px solid #b65cff;
+    box-shadow:0 0 30px #843cff;
+    animation:popupIn .3s ease;
 }
 
-.mk-name{
- color:#c9f7ff;
- font-size:clamp(14px,4vw,19px);
- font-weight:900;
- font-style:italic;
- letter-spacing:1px;
- white-space:nowrap;
- text-shadow:0 0 8px #00d9ff,0 0 20px #087bff;
+@keyframes popupIn{
+    from{transform:scale(.8);opacity:0;}
+    to{transform:scale(1);opacity:1;}
 }
 
-.crown{
- font-size:25px;
- filter:drop-shadow(0 0 7px gold);
- animation:crownGlow 2s infinite alternate;
-}
-
-.side-lines{
- display:flex;
- gap:4px;
- align-items:center;
-}
-
-.side-lines i{
- display:block;
- width:5px;
- height:21px;
- background:#00eaff;
- transform:skew(-25deg);
- box-shadow:0 0 10px #00d9ff;
-}
-
-@keyframes crownGlow{
- from{transform:scale(1)}
- to{
-  transform:scale(1.15);
-  filter:drop-shadow(0 0 12px gold);
- }
-}
-
-/* PROFILE POPUP */
-
-.profile-panel{
- display:none;
- margin-top:22px;
- padding:20px;
- background:#071b40;
- border:1px solid #00d9ff;
- border-radius:15px;
- box-shadow:0 0 20px #008cff55;
-}
-
-.profile-panel img{
- width:90px;
- height:90px;
- border-radius:50%;
- border:3px solid #00d9ff;
- object-fit:cover;
-}
-
-.profile-panel h2{
- color:#9cefff;
+.popup h2{
+    margin-bottom:20px;
 }
 
 .close-btn{
- padding:11px 22px;
- border:1px solid #00eaff;
- border-radius:9px;
- background:linear-gradient(90deg,#075caa,#087fe0);
- color:white;
- margin-top:12px;
- cursor:pointer;
+    background:#e72e69;
+    border:none;
+    border-radius:10px;
+    padding:11px 22px;
+    color:white;
+    font-weight:bold;
+    margin-top:10px;
+    cursor:pointer;
 }
 
-.footer{
- color:#8bdfff;
- font-size:10px;
- letter-spacing:3px;
- margin-top:25px;
+/* MENU PAGE */
+#menuPage{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:15;
+    overflow-y:auto;
+    background:rgba(10,4,25,.94);
+    padding:75px 15px 30px;
+    align-items:center;
+    justify-content:center;
 }
 
-/* WHATSAPP MENU */
-
-.mk-wa-menu{
- position:fixed;
- right:15px;
- bottom:20px;
- z-index:9999;
- font-family:Arial,sans-serif;
+.menu-card{
+    width:100%;
+    max-width:430px;
+    padding:28px 22px;
+    text-align:center;
+    border-radius:25px;
+    background:linear-gradient(145deg,#25103e,#100c29);
+    border:2px solid #9d48ef;
+    box-shadow:0 0 30px rgba(160,50,255,.4);
 }
 
-.mk-wa-toggle{
- width:58px;
- height:58px;
- border:2px solid #00eaff;
- border-radius:50%;
- background:linear-gradient(135deg,#087bff,#00cfff);
- color:white;
- font-size:27px;
- cursor:pointer;
- box-shadow:0 0 20px #00d9ff;
+.menu-card h2{
+    margin-bottom:20px;
+    font-size:26px;
 }
 
-.mk-wa-options{
- display:none;
- position:absolute;
- bottom:70px;
- right:0;
- width:205px;
- padding:12px;
- border:1px solid #00eaff;
- border-radius:15px;
- background:#071b40;
- box-shadow:0 0 22px #008cff66;
+.back-btn{
+    margin-top:22px;
 }
 
-.mk-wa-options.show{
- display:block;
+footer{
+    color:#b9a4d5;
+    font-size:12px;
+    margin-top:22px;
 }
 
-.mk-wa-options a{
- display:block;
- padding:13px 10px;
- margin:7px 0;
- border-radius:10px;
- text-align:center;
- text-decoration:none;
- color:white;
- font-weight:bold;
- background:linear-gradient(90deg,#075caa,#087fe0);
- border:1px solid #00eaff;
+@media(max-width:400px){
+    h1{font-size:21px;}
+    .main-card{padding:25px 17px;}
+    .menu-button{padding:11px 14px;font-size:12px;}
 }
 
-.mk-wa-options a:hover{
- box-shadow:0 0 12px #00eaff;
-}
-
-.mk-wa-title{
- color:#9cefff;
- text-align:center;
- font-weight:bold;
- margin-bottom:8px;
-}
-
-@media(max-width:380px){
- .container{
-  padding:18px 12px;
- }
- .course{
-  font-size:14px;
- }
- .side-lines i{
-  width:4px;
- }
-}
-
-/* REDUCE ANIMATION IF DEVICE REQUESTS IT */
 @media(prefers-reduced-motion:reduce){
- .aurora span,.bg-light,.crown{
-  animation:none;
- }
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ANIMATED BACKGROUND LAYERS -->
-<canvas id="galaxyCanvas"></canvas>
+<!-- HEARTS -->
+<div id="hearts"></div>
 
-<div class="aurora">
- <span></span>
- <span></span>
- <span></span>
-</div>
-
-<div class="bg-light"></div>
-
-<!-- MAIN WEBSITE -->
-<div class="container">
-
-<!-- PROFILE -->
-<div class="profile" onclick="toggleProfile()">
-<img src="https://i.pravatar.cc/150?img=12" alt="Profile">
-</div>
-
-<h1>🎨 DESIGN ACADEMY</h1>
-<p class="subtitle">CHOOSE YOUR COURSE</p>
-
-<!-- CANVA -->
-<a class="course"
- href="https://www.canva.com/design-school/"
- data-id="canva"
- target="_blank"
- rel="noopener">
-
-🖌️ Canva Designing
-
-<span class="name">BY MALIK UZAIR MK</span>
-<span class="count">Clicks: <b>0</b></span>
-
-<div class="mk-nameplate">
- <div class="side-lines"><i></i><i></i><i></i></div>
- <span class="crown">👑</span>
- <span class="mk-name">Malik Uzair Mk</span>
- <div class="side-lines"><i></i><i></i><i></i></div>
-</div>
-</a>
-
-<!-- PHOTOSHOP -->
-<a class="course"
- href="https://www.adobe.com/learn/photoshop"
- data-id="photoshop"
- target="_blank"
- rel="noopener">
-
-📸 Photoshop Course
-
-<span class="name">BY MALIK UZAIR MK</span>
-<span class="count">Clicks: <b>0</b></span>
-
-<div class="mk-nameplate">
- <div class="side-lines"><i></i><i></i><i></i></div>
- <span class="crown">👑</span>
- <span class="mk-name">Malik Uzair Mk</span>
- <div class="side-lines"><i></i><i></i><i></i></div>
-</div>
-</a>
-
-<!-- ILLUSTRATOR -->
-<a class="course"
- href="https://www.adobe.com/learn/illustrator"
- data-id="illustrator"
- target="_blank"
- rel="noopener">
-
-✏️ Illustrator Course
-
-<span class="name">BY MALIK UZAIR MK</span>
-<span class="count">Clicks: <b>0</b></span>
-
-<div class="mk-nameplate">
- <div class="side-lines"><i></i><i></i><i></i></div>
- <span class="crown">👑</span>
- <span class="mk-name">Malik Uzair Mk</span>
- <div class="side-lines"><i></i><i></i><i></i></div>
-</div>
-</a>
-
-<!-- ADOBE -->
-<a class="course"
- href="https://www.adobe.com/learn"
- data-id="adobe"
- target="_blank"
- rel="noopener">
-
-✨ Adobe Learning
-
-<span class="name">BY MALIK UZAIR MK</span>
-<span class="count">Clicks: <b>0</b></span>
-
-<div class="mk-nameplate">
- <div class="side-lines"><i></i><i></i><i></i></div>
- <span class="crown">👑</span>
- <span class="mk-name">Malik Uzair Mk</span>
- <div class="side-lines"><i></i><i></i><i></i></div>
-</div>
-</a>
-
-<!-- PROFILE PANEL -->
-<div class="profile-panel" id="profilePanel">
-<img src="https://i.pravatar.cc/150?img=12" alt="Profile">
-<h2>Malik Uzair Mk</h2>
-<p>👑 Academy Owner</p>
-<p>🎨 Graphic Design Academy</p>
-<button class="close-btn" onclick="toggleProfile()">
-Close Profile
+<!-- MENU BUTTON -->
+<button class="action-btn color2 menu-button" onclick="openMenu()">
+☰ MENU
 </button>
+
+<!-- HOME PAGE -->
+<div class="main-card" id="homePage">
+
+    <div class="logo">MK</div>
+
+    <h1>MALIK UZAIR MK</h1>
+    <p class="subtitle">WELCOME TO MY WEBSITE ✨</p>
+
+    <div id="homeButtons"></div>
+
+    <footer>© 2026 MALIK UZAIR MK</footer>
 </div>
 
-<div class="footer">
-👑 MALIK UZAIR MK • DESIGN • CREATE • GROW
+<!-- POPUP -->
+<div class="overlay" id="popupOverlay" onclick="outsideClose(event)">
+    <div class="popup">
+        <h2 id="popupTitle">SELECT OPTION</h2>
+
+        <a id="youtubeLink" class="action-btn color1"
+           href="#" target="_blank" rel="noopener">
+           ▶ YOUTUBE
+        </a>
+
+        <a id="mediafireLink" class="action-btn color3"
+           href="#" target="_blank" rel="noopener">
+           📥 MEDIAFIRE
+        </a>
+
+        <button class="close-btn" onclick="closePopup()">CLOSE ✖</button>
+    </div>
 </div>
 
-</div>
+<!-- MENU PAGE -->
+<div id="menuPage">
+    <div class="menu-card">
 
-<!-- WHATSAPP MENU -->
-<div class="mk-wa-menu">
+        <div class="logo">MK</div>
+        <h2>MY MENU</h2>
 
- <div class="mk-wa-options" id="mkWaOptions">
+        <a class="action-btn color1"
+           href="tel:+923167546016">
+           📞 CALL ME
+        </a>
 
-  <div class="mk-wa-title">
-   👑 MALIK UZAIR MK
-  </div>
+        <a class="action-btn color2"
+           href="https://wa.me/923167546016"
+           target="_blank" rel="noopener">
+           💬 WHATSAPP CONTACT
+        </a>
 
-  <a href="https://chat.whatsapp.com/DEMO-GROUP-LINK"
-     target="_blank" rel="noopener">
-   👥 Join WhatsApp Group
-  </a>
+        <a class="action-btn color3"
+           href="https://chat.whatsapp.com/"
+           target="_blank" rel="noopener">
+           👥 WHATSAPP GROUP
+        </a>
 
-  <a href="https://wa.me/923167546016"
-     target="_blank" rel="noopener">
-   💬 Contact on WhatsApp
-  </a>
+        <a class="action-btn color4"
+           href="https://t.me/"
+           target="_blank" rel="noopener">
+           ✈ TELEGRAM CHANNEL
+        </a>
 
-  <a href="https://wa.me/923167546016"
-     target="_blank" rel="noopener">
-   💬 Dark Hunter
-  </a>
+        <button class="action-btn color5 back-btn"
+                onclick="closeMenu()">
+            🏠 BACK TO HOME
+        </button>
 
- </div>
-
- <button class="mk-wa-toggle"
- onclick="document.getElementById('mkWaOptions').classList.toggle('show')">
- ☰
- </button>
-
+        <footer>© 2026 MALIK UZAIR MK</footer>
+    </div>
 </div>
 
 <script>
 
-// COURSE CLICK COUNTERS
-document.querySelectorAll(".course").forEach(button=>{
+/* HOME BUTTON LINKS
+   Apne asli YouTube aur MediaFire links yahan lagayein.
+*/
+const buttonLinks = [
+    {
+        name:"BUTTON ONE",
+        youtube:"https://youtube.com/",
+        mediafire:"https://mediafire.com/"
+    },
+    {
+        name:"BUTTON TWO",
+        youtube:"https://youtube.com/",
+        mediafire:"https://mediafire.com/"
+    },
+    {
+        name:"BUTTON THREE",
+        youtube:"https://youtube.com/",
+        mediafire:"https://mediafire.com/"
+    },
+    {
+        name:"BUTTON FOUR",
+        youtube:"https://youtube.com/",
+        mediafire:"https://mediafire.com/"
+    },
+    {
+        name:"BUTTON FIVE",
+        youtube:"https://youtube.com/",
+        mediafire:"https://mediafire.com/"
+    }
+];
 
- const key="mk_design_"+button.dataset.id;
- const display=button.querySelector("b");
+/* CREATE HOME BUTTONS */
+const homeButtons = document.getElementById("homeButtons");
 
- display.textContent=localStorage.getItem(key)||0;
+buttonLinks.forEach((item,index)=>{
+    const button = document.createElement("button");
 
- button.addEventListener("click",()=>{
+    button.className = "action-btn color" + ((index % 5)+1);
+    button.textContent = "✦ " + item.name;
 
-  let count=Number(localStorage.getItem(key)||0)+1;
+    button.onclick = ()=>openPopup(item);
 
-  localStorage.setItem(key,count);
-
-  display.textContent=count;
-
- });
-
+    homeButtons.appendChild(button);
 });
 
-// PROFILE POPUP
-function toggleProfile(){
+/* POPUP FUNCTIONS */
+function openPopup(item){
+    document.getElementById("popupTitle").textContent = item.name;
+    document.getElementById("youtubeLink").href = item.youtube;
+    document.getElementById("mediafireLink").href = item.mediafire;
 
- const panel=document.getElementById("profilePanel");
-
- panel.style.display=
- panel.style.display==="block"?"none":"block";
-
+    document.getElementById("popupOverlay").style.display = "flex";
 }
 
-// NEW MOVING GALAXY PARTICLES
-const canvas=document.getElementById("galaxyCanvas");
-const ctx=canvas.getContext("2d");
-
-let particles=[];
-let width,height;
-let animationFrame;
-
-function resizeCanvas(){
-
- const dpr=Math.min(window.devicePixelRatio||1,2);
-
- width=window.innerWidth;
- height=window.innerHeight;
-
- canvas.width=width*dpr;
- canvas.height=height*dpr;
-
- canvas.style.width=width+"px";
- canvas.style.height=height+"px";
-
- ctx.setTransform(dpr,0,0,dpr,0,0);
-
- createParticles();
+function closePopup(){
+    document.getElementById("popupOverlay").style.display = "none";
 }
 
-function createParticles(){
-
- particles=[];
-
- const total=Math.min(
-  75,
-  Math.max(30,Math.floor(width/6))
- );
-
- for(let i=0;i<total;i++){
-
-  particles.push({
-
-   x:Math.random()*width,
-   y:Math.random()*height,
-
-   size:Math.random()*1.8+.4,
-
-   speedX:(Math.random()-.5)*.45,
-   speedY:Math.random()*.55+.12,
-
-   alpha:Math.random()*.7+.2,
-
-   glow:Math.random()>.5
-
-  });
-
- }
-
+function outsideClose(event){
+    if(event.target.id === "popupOverlay"){
+        closePopup();
+    }
 }
 
-function drawGalaxy(){
-
- ctx.clearRect(0,0,width,height);
-
- particles.forEach(p=>{
-
-  p.x+=p.speedX;
-  p.y-=p.speedY;
-
-  if(p.y<-5){
-   p.y=height+5;
-   p.x=Math.random()*width;
-  }
-
-  if(p.x<-5)p.x=width+5;
-  if(p.x>width+5)p.x=-5;
-
-  ctx.beginPath();
-
-  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-
-  ctx.fillStyle=p.glow
-   ?"rgba(0,225,255,"+p.alpha+")"
-   :"rgba(120,170,255,"+p.alpha+")";
-
-  ctx.shadowBlur=p.glow?12:5;
-
-  ctx.shadowColor=p.glow?"#00eaff":"#668cff";
-
-  ctx.fill();
-
-  ctx.shadowBlur=0;
-
- });
-
- animationFrame=requestAnimationFrame(drawGalaxy);
-
+/* MENU FUNCTIONS */
+function openMenu(){
+    closePopup();
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("menuPage").style.display = "flex";
 }
 
-window.addEventListener("resize",resizeCanvas);
+function closeMenu(){
+    document.getElementById("menuPage").style.display = "none";
+    document.getElementById("homePage").style.display = "block";
+}
 
-resizeCanvas();
-drawGalaxy();
+/* ESCAPE KEY */
+document.addEventListener("keydown",function(event){
+    if(event.key === "Escape"){
+        closePopup();
+        closeMenu();
+    }
+});
+
+/* FLOATING HEARTS GENERATOR */
+const hearts = document.getElementById("hearts");
+const heartSymbols = ["♥","💜","💗","♡","💖"];
+
+for(let i=0;i<24;i++){
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.textContent = heartSymbols[i % heartSymbols.length];
+
+    heart.style.left = Math.random()*100 + "%";
+    heart.style.fontSize = (14 + Math.random()*20) + "px";
+    heart.style.animationDuration = (7 + Math.random()*10) + "s";
+    heart.style.animationDelay = (Math.random()*12) + "s";
+
+    hearts.appendChild(heart);
+}
 
 </script>
-
 </body>
 </html>

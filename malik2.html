@@ -1,618 +1,275 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MK Design Academy</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff8a24">
+<title>Malik Uzair MK | Royal Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;}
-
+:root{
+ --ink:#2b170b;--brown:#49230e;--orange:#f36b12;--orange2:#ff9b2f;
+ --gold:#ffd16a;--cream:#fff7ec;--muted:#80614a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;
- padding:20px 14px;
- min-height:100vh;
- background:#120000;
- font-family:Arial,sans-serif;
- color:white;
- text-align:center;
- overflow-x:hidden;
+ min-height:100vh;overflow-x:hidden;padding:28px 18px 24px;color:var(--ink);
+ font-family:Poppins,Arial,sans-serif;
+ background:
+  radial-gradient(ellipse at 50% 42%,#fffdf7 0%,#fff4e5 35%,transparent 68%),
+  radial-gradient(circle at 8% 12%,#ffb66f 0%,transparent 32%),
+  radial-gradient(circle at 94% 88%,#ffb36d 0%,transparent 32%),
+  linear-gradient(135deg,#fff0df,#ffd0a8 52%,#fff1e2);
 }
-
-/* RUBY RED ANIMATED GALAXY */
-#galaxyCanvas{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- z-index:0;
- pointer-events:none;
+body:before,body:after{
+ content:"";position:fixed;width:330px;height:330px;border-radius:50%;
+ filter:blur(85px);opacity:.32;pointer-events:none;z-index:-1;
+ animation:floatGlow 10s ease-in-out infinite alternate;
 }
-
-.aurora{
- position:fixed;
- inset:-40%;
- z-index:0;
- pointer-events:none;
- filter:blur(65px);
- opacity:.7;
+body:before{top:-130px;left:-120px;background:#ff8b28}
+body:after{right:-130px;bottom:-130px;background:#ffb66f;animation-delay:-4s}
+@keyframes floatGlow{to{transform:translate(55px,-35px) scale(1.16)}}
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sparkles i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;
+ box-shadow:0 0 12px #ff8b20;opacity:.8;animation:twinkle 3s infinite alternate}
+.sparkles i:nth-child(1){left:8%;top:22%}.sparkles i:nth-child(2){left:88%;top:18%;animation-delay:1s}
+.sparkles i:nth-child(3){left:14%;top:78%;animation-delay:1.7s}.sparkles i:nth-child(4){left:82%;top:72%;animation-delay:.5s}
+.sparkles i:nth-child(5){left:52%;top:9%;animation-delay:2s}
+@keyframes twinkle{to{opacity:.15;transform:scale(.45)}}
+.cornerMenu{
+ position:fixed;top:18px;right:20px;z-index:60;padding:12px 23px;
+ border:1px solid #fff0d0;border-radius:30px;color:#fff;
+ background:linear-gradient(135deg,#ffad35,#ed4b00);
+ font-size:13px;font-weight:800;letter-spacing:.7px;cursor:pointer;
+ box-shadow:0 8px 22px #d95a1766,inset 0 2px 5px #ffffff77;transition:.25s
 }
-
-.aurora span{
- position:absolute;
- width:65vw;
- height:65vw;
- border-radius:50%;
- animation:auroraMove 15s ease-in-out infinite alternate;
+.cornerMenu:hover{transform:translateY(-3px);box-shadow:0 12px 28px #d95a1788}
+.page{position:relative;z-index:1;max-width:1280px;min-height:calc(100vh - 52px);
+ margin:auto;display:grid;grid-template-columns:minmax(170px,.8fr) minmax(340px,2fr) minmax(170px,.8fr);
+ align-items:center;gap:24px}
+.side{text-align:center}
+.dream{font:700 clamp(30px,3.5vw,48px)/1.25 "Dancing Script",cursive;color:#51260f;transform:rotate(-5deg)}
+.swoosh{width:150px;height:5px;margin:18px auto;background:linear-gradient(90deg,transparent,#ed6a13,transparent);border-radius:50%;transform:rotate(-7deg)}
+.crownBig{font-size:78px;margin-top:58px;filter:drop-shadow(0 9px 7px #a95b1688);animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.center{
+ position:relative;text-align:center;padding:34px 30px 25px;border-radius:36px;
+ border:1px solid #fff;border-top-color:#fffdf8;
+ background:linear-gradient(145deg,rgba(255,251,244,.9),rgba(255,232,207,.78));
+ box-shadow:0 24px 65px #9d4d2030,0 5px 18px #bd713322,inset 0 2px 12px #fff;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 }
-
-.aurora span:nth-child(1){
- background:radial-gradient(circle,#a0000099,transparent 70%);
- top:5%;left:-10%;
+.center:before{content:"";position:absolute;inset:8px;border:1px solid #f5b46c88;border-radius:29px;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:30px;
+ background:#fff4e6;border:1px solid #f4c18c;color:#9a4a16;font-size:10px;font-weight:800;letter-spacing:2px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#f36b12;box-shadow:0 0 8px #f36b12}
+.profileBox{position:relative;width:205px;height:205px;margin:22px auto 12px}
+.profileRing{position:absolute;inset:9px;padding:7px;border-radius:50%;
+ background:conic-gradient(#ffcf63,#e85c09,#fff0a8,#ff8b1f,#ffcf63);
+ box-shadow:0 0 0 5px #fff8ed,0 0 22px #f28b2d99,0 0 48px #ffb14d77;
+ animation:ringPulse 3s ease-in-out infinite alternate}
+@keyframes ringPulse{to{box-shadow:0 0 0 5px #fff8ed,0 0 30px #f28b2d,0 0 58px #ffb14d99}}
+.profilePic{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid #fff4df}
+.profileCrown{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:48px;z-index:3;
+ filter:drop-shadow(0 5px 4px #a85b14)}
+.wing{position:absolute;top:78px;font-size:43px;color:#df791b;text-shadow:0 3px 4px #a64b0c}
+.wing.left{left:-44px;transform:rotate(-25deg)}.wing.right{right:-44px;transform:scaleX(-1) rotate(-25deg)}
+.verify{position:absolute;right:7px;bottom:25px;width:37px;height:37px;border-radius:50%;display:grid;place-items:center;
+ color:#fff;background:linear-gradient(135deg,#ffb52e,#e94c00);border:3px solid #fff4df;font-weight:900}
+.namePlate{position:relative;z-index:4;max-width:440px;margin:-2px auto 0;padding:11px 18px;
+ color:#fff;background:linear-gradient(110deg,#1c0d06,#553018,#1b0d07);
+ border:2px solid #ffc04a;border-radius:16px;box-shadow:0 7px 16px #9a4c1c66,inset 0 1px 5px #ffffff55;
+ font-size:clamp(17px,2.5vw,25px);font-weight:900;letter-spacing:1.4px}
+.royalTag{display:inline-block;margin-top:-1px;padding:6px 25px;color:#fff1b1;
+ background:linear-gradient(90deg,#281307,#6a3b13,#281307);border:1px solid #eeb34a;
+ border-radius:0 0 18px 18px;font-size:11px;font-weight:800;letter-spacing:1px}
+.welcome{margin:22px 0 4px;font-size:clamp(18px,2.2vw,27px);font-weight:900;line-height:1.35}
+.welcome span{color:#ed5b08;font-style:italic}
+.explore{margin:6px 0 20px;color:#77543a;font-size:12px;letter-spacing:1.5px}
+.explore b{color:#ed5b08}
+.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.btn{min-width:0;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:7px;
+ padding:8px 10px;border:1px solid #fff;border-radius:32px;color:#3b210f;
+ background:linear-gradient(115deg,#fffaf2,#ffd09b);box-shadow:0 7px 17px #c86b2c38,inset 0 2px 5px #fff;
+ font-size:12px;font-weight:800;cursor:pointer;transition:.28s;outline:1px solid #f6ae5b}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 24px #e76b1c55;outline-color:#ed6a13}
+.btn:active{transform:scale(.97)}
+.btnIcon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;
+ color:white;background:linear-gradient(145deg,#ffad32,#e94b00);border:2px solid #fff0d8;
+ font-size:18px;box-shadow:0 4px 10px #bd4d1466}
+.btnText{flex:1;text-align:center}
+.btnArrow{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;
+ color:white;background:#e95508;font-size:17px}
+footer{margin:24px auto 0;max-width:600px;padding:11px 15px;border:1px solid #fff;
+ border-radius:30px;background:#fff3e3cc;color:#63452e;font-size:10px;letter-spacing:.5px;
+ box-shadow:0 5px 15px #bd713322}
+footer span{font-weight:900;color:#3b210f}
+.mkCard{width:190px;height:190px;margin:auto;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#fffaf0,#ffc18c);border:6px solid #fff4e5;outline:2px solid #f4a63f;
+ box-shadow:0 15px 25px #a65c2366,inset 0 2px 12px white;transform:rotate(5deg)}
+.mkCard .miniCrown{font-size:42px}.mkCard strong{font-size:61px;font-weight:900;color:#ee6508;text-shadow:3px 5px 2px #a74b12}
+.mkBase{width:215px;height:24px;margin:10px auto;border-radius:50%;background:linear-gradient(#fff0cf,#df690b,#9c3905);box-shadow:0 8px 15px #9b4b2366}
+.rightOrb{font-size:56px;margin-top:42px;animation:bob 4s ease-in-out infinite}
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+ background:#32180dcc;backdrop-filter:blur(10px)}
+.overlay.show{display:flex}
+.popup{width:100%;max-width:380px;padding:29px 23px;text-align:center;border:2px solid #fff;
+ border-radius:30px;background:linear-gradient(145deg,rgba(255,251,244,.98),rgba(255,226,195,.97));
+ color:var(--ink);box-shadow:0 22px 65px #71320b55,0 0 0 5px #ffbd5033,inset 0 2px 12px #fff;
+ animation:popupIn .3s ease;position:relative;overflow:hidden}
+.popup:before{content:"";position:absolute;inset:7px;border:1px solid #f2b66e;border-radius:23px;pointer-events:none}
+@keyframes popupIn{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.popup h2{position:relative;margin-bottom:8px;color:#48230e;font-size:21px;font-weight:900}
+.popupHint{position:relative;margin-bottom:18px;color:#896344;font-size:11px;letter-spacing:1px}
+.popup a.popupLink{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0;padding:9px 12px;
+ min-height:58px;border-radius:32px;text-decoration:none;color:#3b210f;font-weight:800;
+ background:linear-gradient(115deg,#fffaf2,#ffd09b);border:1px solid #fff;
+ outline:1px solid #f6ae5b;box-shadow:0 7px 17px #c86b2c38,inset 0 2px 5px #fff;transition:.25s}
+.popup a.popupLink:hover{transform:translateY(-3px);box-shadow:0 11px 22px #e76b1c55;outline-color:#ed6a13}
+.popupIcon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;
+ color:white;background:linear-gradient(145deg,#ffad32,#e94b00);border:2px solid #fff0d8;font-size:18px;
+ box-shadow:0 4px 10px #bd4d1466}
+.popupLinkText{flex:1;text-align:center;font-size:13px}
+.popupArrow{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;
+ color:white;background:#e95508;font-size:17px}
+.closeBtn,.backBtn{position:relative;width:100%;margin-top:13px;padding:12px;border:1px solid #fff0d0;
+ border-radius:25px;background:linear-gradient(110deg,#5a2c12,#2b160b);color:white;font-weight:800;cursor:pointer;
+ box-shadow:0 5px 13px #6e351d33;transition:.25s}
+.closeBtn:hover,.backBtn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #6e351d55}
+#menuPage{display:none;position:fixed;inset:0;z-index:90;overflow-y:auto;padding:28px 15px;
+ background:radial-gradient(circle at 15% 15%,#ffd0a4aa,transparent 42%),radial-gradient(circle at 90% 85%,#ffb66f88,transparent 40%),linear-gradient(135deg,#fff0df,#ffc18e)}
+.menuCard{position:relative;width:100%;max-width:430px;margin:55px auto;padding:31px 23px;text-align:center;
+ border:2px solid #fff;border-radius:30px;background:linear-gradient(145deg,rgba(255,251,244,.97),rgba(255,226,195,.95));
+ box-shadow:0 22px 65px #71320b44,0 0 0 5px #ffbd5033,inset 0 2px 12px #fff;overflow:hidden}
+.menuCard:before{content:"";position:absolute;inset:7px;border:1px solid #f2b66e;border-radius:23px;pointer-events:none}
+.menuCard h2{position:relative;color:#48230e;margin-bottom:7px;font-size:21px;font-weight:900}
+.menuCard p{position:relative;color:#896344;font-size:11px;letter-spacing:1.2px;margin-bottom:19px}
+.menuLink{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0;padding:9px 12px;min-height:58px;
+ border-radius:32px;text-decoration:none;color:#3b210f;font-weight:800;
+ background:linear-gradient(115deg,#fffaf2,#ffd09b);border:1px solid #fff;outline:1px solid #f6ae5b;
+ box-shadow:0 7px 17px #c86b2c38,inset 0 2px 5px #fff;transition:.25s}
+.menuLink:hover{transform:translateY(-3px);box-shadow:0 11px 22px #e76b1c55;outline-color:#ed6a13}
+.menuIcon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:white;
+ background:linear-gradient(145deg,#ffad32,#e94b00);border:2px solid #fff0d8;font-size:18px;box-shadow:0 4px 10px #bd4d1466}
+.menuLinkText{flex:1;text-align:center;font-size:13px}
+.menuArrow{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;color:white;background:#e95508;font-size:17px}
+.backBtn{background:linear-gradient(110deg,#5a2c12,#2b160b)}
+@media(max-width:850px){
+ body{padding:16px 12px 24px}.page{display:block;max-width:600px;min-height:auto}
+ .side{display:none}.center{margin:56px auto 0;padding:28px 19px 22px}
+ .profileBox{width:180px;height:180px}.profileCrown{font-size:43px}
+ .wing{font-size:36px;top:70px}.wing.left{left:-37px}.wing.right{right:-37px}
+ .cornerMenu{top:12px;right:12px;padding:10px 18px}
 }
-
-.aurora span:nth-child(2){
- background:radial-gradient(circle,#ff000066,transparent 70%);
- right:-10%;top:30%;
- animation-delay:-5s;
+@media(max-width:390px){
+ .center{padding:25px 13px 18px;border-radius:27px}
+ .buttons{gap:10px}.btn{min-height:54px;padding:6px;font-size:10px}
+ .btnIcon{flex-basis:33px;width:33px;height:33px;font-size:15px}
+ .btnArrow{flex-basis:22px;width:22px;height:22px;font-size:15px}
+ .namePlate{font-size:16px}.welcome{font-size:18px}
 }
-
-.aurora span:nth-child(3){
- background:radial-gradient(circle,#68000088,transparent 70%);
- left:20%;bottom:-10%;
- animation-delay:-9s;
-}
-
-@keyframes auroraMove{
- 0%{transform:translate(0,0) scale(.8);}
- 50%{transform:translate(12vw,8vh) scale(1.2);}
- 100%{transform:translate(-8vw,-10vh) scale(1);}
-}
-
-.bg-light{
- position:fixed;
- inset:0;
- z-index:0;
- pointer-events:none;
- background:linear-gradient(
-  125deg,transparent 25%,#ff000018 50%,transparent 75%
- );
- background-size:250% 250%;
- animation:lightSweep 9s linear infinite;
-}
-
-@keyframes lightSweep{
- from{background-position:0% 0%}
- to{background-position:250% 250%}
-}
-
-/* MAIN CONTAINER */
-.container{
- max-width:480px;
- margin:25px auto;
- padding:22px 17px;
- position:relative;
- z-index:2;
- background:rgba(40,0,0,.76);
- border:1px solid #ff303088;
- border-radius:22px;
- box-shadow:0 0 35px #d0000045,
- inset 0 0 20px #ff000012;
- backdrop-filter:blur(12px);
-}
-
-/* PROFILE */
-.profile{
- position:absolute;
- top:15px;
- right:15px;
- width:48px;
- height:48px;
- border-radius:50%;
- border:2px solid #ff3030;
- overflow:hidden;
- cursor:pointer;
- box-shadow:0 0 18px #ff0000;
- z-index:5;
-}
-
-.profile img{
- width:100%;
- height:100%;
- object-fit:cover;
-}
-
-h1{
- color:#ff6666;
- font-size:27px;
- margin-top:55px;
- text-shadow:0 0 10px #ff0000,0 0 25px #c00000;
-}
-
-.subtitle{
- color:#ffaaaa;
- letter-spacing:2px;
- font-size:13px;
-}
-
-/* COURSE BUTTONS */
-.course{
- display:block;
- width:100%;
- position:relative;
- margin:22px 0;
- padding:19px 12px;
- text-decoration:none;
- color:white;
- font-size:16px;
- font-weight:bold;
- border-radius:12px;
- background:linear-gradient(
-  100deg,#380000,#a00000,#650000
- );
- border:1px solid #ff4444;
- box-shadow:0 0 10px #e00000,
- inset 0 0 15px #ff333325;
- transition:.3s;
- cursor:pointer;
- overflow:hidden;
-}
-
-.course::before{
- content:"";
- position:absolute;
- top:0;
- left:-100%;
- width:60%;
- height:100%;
- background:linear-gradient(
-  90deg,transparent,#ffffff45,transparent
- );
- transform:skewX(-25deg);
- transition:.6s;
- pointer-events:none;
-}
-
-.course:hover::before{left:150%;}
-
-.course:hover{
- transform:scale(1.025);
- box-shadow:0 0 15px #ff3333,0 0 35px #c00000;
-}
-
-.course:active{transform:scale(.97);}
-
-.name{
- display:block;
- font-size:10px;
- color:#ffb5b5;
- margin-top:9px;
- letter-spacing:2px;
-}
-
-.count{
- display:block;
- font-size:12px;
- color:#fff;
- margin-top:10px;
-}
-
-/* NAMEPLATE */
-.mk-nameplate{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:9px;
- width:100%;
- min-height:52px;
- margin-top:15px;
- padding:7px 3px;
- background:transparent;
- border:2px solid #ff3030;
- border-radius:10px;
- box-shadow:0 0 15px #ff0000;
- pointer-events:none;
-}
-
-.mk-name{
- color:#ffc0c0;
- font-size:clamp(14px,4vw,19px);
- font-weight:900;
- font-style:italic;
- letter-spacing:1px;
- white-space:nowrap;
- text-shadow:0 0 8px #ff3030,0 0 20px #c00000;
-}
-
-.crown{
- font-size:25px;
- filter:grayscale(1) sepia(1) saturate(5) hue-rotate(315deg);
- animation:crownGlow 2s infinite alternate;
-}
-
-.side-lines{
- display:flex;
- gap:4px;
- align-items:center;
-}
-
-.side-lines i{
- display:block;
- width:5px;
- height:21px;
- background:#ff3030;
- transform:skew(-25deg);
- box-shadow:0 0 10px #ff0000;
-}
-
-@keyframes crownGlow{
- from{transform:scale(1)}
- to{transform:scale(1.15);}
-}
-
-/* PROFILE POPUP */
-.profile-panel{
- display:none;
- margin-top:22px;
- padding:20px;
- background:#350000;
- border:1px solid #ff3030;
- border-radius:15px;
- box-shadow:0 0 20px #ff000055;
-}
-
-.profile-panel img{
- width:90px;
- height:90px;
- border-radius:50%;
- border:3px solid #ff3030;
- object-fit:cover;
-}
-
-.profile-panel h2{color:#ff6666;}
-
-.close-btn{
- padding:11px 22px;
- border:1px solid #ff4444;
- border-radius:9px;
- background:linear-gradient(90deg,#780000,#c00000);
- color:white;
- margin-top:12px;
- cursor:pointer;
-}
-
-.footer{
- color:#ff9999;
- font-size:10px;
- letter-spacing:3px;
- margin-top:25px;
-}
-
-/* WHATSAPP MENU */
-.mk-wa-menu{
- position:fixed;
- right:15px;
- bottom:20px;
- z-index:9999;
- font-family:Arial,sans-serif;
-}
-
-.mk-wa-toggle{
- width:58px;
- height:58px;
- border:2px solid #ff3030;
- border-radius:50%;
- background:linear-gradient(135deg,#d00000,#780000);
- color:white;
- font-size:27px;
- cursor:pointer;
- box-shadow:0 0 20px #ff0000;
-}
-
-.mk-wa-options{
- display:none;
- position:absolute;
- bottom:70px;
- right:0;
- width:205px;
- padding:12px;
- border:1px solid #ff3030;
- border-radius:15px;
- background:#350000;
- box-shadow:0 0 22px #ff000066;
-}
-
-.mk-wa-options.show{display:block;}
-
-.mk-wa-options a{
- display:block;
- padding:13px 10px;
- margin:7px 0;
- border-radius:10px;
- text-align:center;
- text-decoration:none;
- color:white;
- font-weight:bold;
- background:linear-gradient(90deg,#780000,#c00000);
- border:1px solid #ff3030;
-}
-
-.mk-wa-options a:hover{
- box-shadow:0 0 12px #ff3030;
-}
-
-.mk-wa-title{
- color:#ff7777;
- text-align:center;
- font-weight:bold;
- margin-bottom:8px;
-}
-
-@media(max-width:380px){
- .container{padding:18px 12px;}
- .course{font-size:14px;}
- .side-lines i{width:4px;}
-}
-
-@media(prefers-reduced-motion:reduce){
- .aurora span,.bg-light,.crown{animation:none;}
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
+<div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<button class="cornerMenu" onclick="openMenu()">☰ MENU</button>
 
-<!-- ANIMATED BACKGROUND -->
-<canvas id="galaxyCanvas"></canvas>
+<main class="page">
+ <aside class="side">
+  <div class="dream">Dream Big<br>Keep Going...</div>
+  <div class="swoosh"></div>
+  <div class="crownBig">👑</div>
+ </aside>
 
-<div class="aurora">
- <span></span>
- <span></span>
- <span></span>
-</div>
+ <section class="center">
+  <div class="eyebrow">OFFICIAL WEBSITE • Malik Uzair Mk</div>
+  <div class="profileBox">
+   <div class="profileCrown">👑</div>
+   <div class="wing left">❯❯❯</div><div class="wing right">❯❯❯</div>
+   <div class="profileRing">
+    <img class="profilePic" src="https://i.pravatar.cc/500?img=12" alt="Malik Uzair MK profile">
+   </div>
+   <div class="verify">✓</div>
+  </div>
+  <div class="namePlate">MALIK UZAIR MK</div>
+  <div class="royalTag">👑 DARK HUNTER 👑</div>
+  <h1 class="welcome">Welcome To My <span>Official</span> Website ✨</h1>
+  <p class="explore">Explore <b>•</b> Learn <b>•</b> Grow</p>
+  <div class="buttons" id="buttons"></div>
+  <footer>© 2026 <span>MALIK UZAIR MK</span> &nbsp; • &nbsp; All Rights Reserved</footer>
+ </section>
 
-<div class="bg-light"></div>
+ <aside class="side">
+  <div class="mkCard"><div class="miniCrown">👑</div><strong>MK</strong></div>
+  <div class="mkBase"></div><div class="rightOrb">☁️</div>
+ </aside>
+</main>
 
-<div class="container">
-
-<!-- PROFILE -->
-<div class="profile" onclick="toggleProfile()">
-<img src="https://i.pravatar.cc/150?img=12" alt="Profile">
-</div>
-
-<h1>🎨 DESIGN ACADEMY</h1>
-<p class="subtitle">CHOOSE YOUR COURSE</p>
-
-<!-- CANVA -->
-<a class="course"
- href="https://www.canva.com/design-school/"
- data-id="canva" target="_blank" rel="noopener">
-
-🖌️ Canva Designing
-<span class="name">BY MALIK UZAIR MK</span>
-<span class="count">Clicks: <b>0</b></span>
-
-<div class="mk-nameplate">
- <div class="side-lines"><i></i><i></i><i></i></div>
- <span class="crown">👑</span>
- <span class="mk-name">Malik Uzair Mk</span>
- <div class="side-lines"><i></i><i></i><i></i></div>
-</div>
-</a>
-
-<!-- PHOTOSHOP -->
-<a class="course"
- href="https://www.adobe.com/learn/photoshop"
- data-id="photoshop" target="_blank" rel="noopener">
-
-📸 Photoshop Course
-<span class="name">BY MALIK UZAIR MK</span>
-<span class="count">Clicks: <b>0</b></span>
-
-<div class="mk-nameplate">
- <div class="side-lines"><i></i><i></i><i></i></div>
- <span class="crown">👑</span>
- <span class="mk-name">Malik Uzair Mk</span>
- <div class="side-lines"><i></i><i></i><i></i></div>
-</div>
-</a>
-
-<!-- ILLUSTRATOR -->
-<a class="course"
- href="https://www.adobe.com/learn/illustrator"
- data-id="illustrator" target="_blank" rel="noopener">
-
-✏️ Illustrator Course
-<span class="name">BY MALIK UZAIR MK</span>
-<span class="count">Clicks: <b>0</b></span>
-
-<div class="mk-nameplate">
- <div class="side-lines"><i></i><i></i><i></i></div>
- <span class="crown">👑</span>
- <span class="mk-name">Malik Uzair Mk</span>
- <div class="side-lines"><i></i><i></i><i></i></div>
-</div>
-</a>
-
-<!-- ADOBE -->
-<a class="course"
- href="https://www.adobe.com/learn"
- data-id="adobe" target="_blank" rel="noopener">
-
-✨ Adobe Learning
-<span class="name">BY MALIK UZAIR MK</span>
-<span class="count">Clicks: <b>0</b></span>
-
-<div class="mk-nameplate">
- <div class="side-lines"><i></i><i></i><i></i></div>
- <span class="crown">👑</span>
- <span class="mk-name">Malik Uzair Mk</span>
- <div class="side-lines"><i></i><i></i><i></i></div>
-</div>
-</a>
-
-<!-- PROFILE PANEL -->
-<div class="profile-panel" id="profilePanel">
-<img src="https://i.pravatar.cc/150?img=12" alt="Profile">
-<h2>Malik Uzair Mk</h2>
-<p>👑 Academy Owner</p>
-<p>🎨 Graphic Design Academy</p>
-<button class="close-btn" onclick="toggleProfile()">
-Close Profile
-</button>
-</div>
-
-<div class="footer">
-👑 MALIK UZAIR MK • DESIGN • CREATE • GROW
-</div>
-
-</div>
-
-<!-- WHATSAPP MENU -->
-<div class="mk-wa-menu">
-
- <div class="mk-wa-options" id="mkWaOptions">
-
-  <div class="mk-wa-title">MALIK UZAIR MK</div>
-
-  <a href="https://chat.whatsapp.com/DEMO-GROUP-LINK"
-     target="_blank" rel="noopener">
-   Join WhatsApp Group
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+ <div class="popup">
+  <h2 id="popupTitle">Choose Your Link</h2>
+  <p class="popupHint">SELECT YOUR DESTINATION</p>
+  <a class="popupLink" id="youtube" href="#" target="_blank" rel="noopener">
+   <span class="popupIcon">▶</span><span class="popupLinkText">YouTube</span><span class="popupArrow">➜</span>
   </a>
-
-  <a href="https://wa.me/923167546016"
-     target="_blank" rel="noopener">
-   Contact on WhatsApp
+  <a class="popupLink" id="mediafire" href="#" target="_blank" rel="noopener">
+   <span class="popupIcon">📁</span><span class="popupLinkText">MediaFire</span><span class="popupArrow">➜</span>
   </a>
-
-  <a href="https://wa.me/923167546016"
-     target="_blank" rel="noopener">
-   Dark Hunter
-  </a>
-
+  <button class="closeBtn" onclick="closePopup()">✖ CLOSE</button>
  </div>
-
- <button class="mk-wa-toggle"
- onclick="document.getElementById('mkWaOptions').classList.toggle('show')">
- ☰
- </button>
-
 </div>
+
+<section id="menuPage">
+ <div class="menuCard">
+  <h2>👑 MY CONTACT MENU</h2><p>CONNECT WITH ME • STAY IN TOUCH</p>
+  <a class="menuLink" href="https://chat.whatsapp.com/E3bclUwBNuD1c3JyOPS08F?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+   <span class="menuIcon">👥</span><span class="menuLinkText">WhatsApp Group</span><span class="menuArrow">➜</span>
+  </a>
+  <a class="menuLink" href="+923167546016" target="_blank" rel="noopener">
+   <span class="menuIcon">✈</span><span class="menuLinkText">Telegram Channel</span><span class="menuArrow">➜</span>
+  </a>
+  <a class="menuLink" href="https://wa.me/923167546016" target="_blank" rel="noopener">
+   <span class="menuIcon">💬</span><span class="menuLinkText">WhatsApp Contact</span><span class="menuArrow">➜</span>
+  </a>
+  <button class="backBtn" onclick="closeMenu()">⬅ BACK TO HOME</button>
+ </div>
+</section>
 
 <script>
-
-// COURSE CLICK COUNTERS
-document.querySelectorAll(".course").forEach(button=>{
-
- const key="mk_design_"+button.dataset.id;
- const display=button.querySelector("b");
-
- display.textContent=localStorage.getItem(key)||0;
-
- button.addEventListener("click",()=>{
-
-  let count=Number(localStorage.getItem(key)||0)+1;
-
-  localStorage.setItem(key,count);
-  display.textContent=count;
-
- });
-
+const buttonLinks=[
+ {name:"BUTTON ONE",icon:"🌐",youtube:"https://youtube.com/",mediafire:"https://mediafire.com/"},
+ {name:"BUTTON TWO",icon:"🔑",youtube:"https://youtube.com/",mediafire:"https://mediafire.com/"},
+ {name:"BUTTON THREE",icon:"📞",youtube:"https://youtube.com/",mediafire:"https://mediafire.com/"},
+ {name:"BUTTON FOUR",icon:"🚀",youtube:"https://youtube.com/",mediafire:"https://mediafire.com/"},
+ {name:"BUTTON Five",icon:"⭐",youtube:"https://youtube.com/",mediafire:"https://mediafire.com/"},
+  {name:"BUTTON six",icon:"🌐",youtube:"https://youtube.com/",mediafire:"https://mediafire.com/"},
+  {name:"BUTTON Seven",icon:"🌐",youtube:"https://youtube.com/",mediafire:"https://mediafire.com/"},
+ {name:"BUTTON EIGHT",icon:"🎁",youtube:"https://youtube.com/",mediafire:"https://mediafire.com/"}
+];
+const buttons=document.getElementById("buttons");
+buttonLinks.forEach((item,index)=>{
+ const button=document.createElement("button");
+ button.className="btn";
+ button.innerHTML=`<span class="btnIcon">${item.icon}</span><span class="btnText">✨ ${item.name}</span><span class="btnArrow">➜</span>`;
+ button.onclick=()=>openPopup(index);
+ buttons.appendChild(button);
 });
-
-// PROFILE POPUP
-function toggleProfile(){
-
- const panel=document.getElementById("profilePanel");
-
- panel.style.display=
- panel.style.display==="block"?"none":"block";
-
+function openPopup(index){
+ const item=buttonLinks[index];
+ document.getElementById("popupTitle").textContent=item.name;
+ document.getElementById("youtube").href=item.youtube;
+ document.getElementById("mediafire").href=item.mediafire;
+ document.getElementById("overlay").classList.add("show");
 }
-
-// RED GALAXY PARTICLES
-const canvas=document.getElementById("galaxyCanvas");
-const ctx=canvas.getContext("2d");
-
-let particles=[];
-let width,height;
-
-function resizeCanvas(){
-
- const dpr=Math.min(window.devicePixelRatio||1,2);
-
- width=window.innerWidth;
- height=window.innerHeight;
-
- canvas.width=width*dpr;
- canvas.height=height*dpr;
-
- canvas.style.width=width+"px";
- canvas.style.height=height+"px";
-
- ctx.setTransform(dpr,0,0,dpr,0,0);
-
- createParticles();
-}
-
-function createParticles(){
-
- particles=[];
-
- const total=Math.min(75,Math.max(30,Math.floor(width/6)));
-
- for(let i=0;i<total;i++){
-
-  particles.push({
-   x:Math.random()*width,
-   y:Math.random()*height,
-   size:Math.random()*1.8+.4,
-   speedX:(Math.random()-.5)*.45,
-   speedY:Math.random()*.55+.12,
-   alpha:Math.random()*.7+.2
-  });
-
- }
-}
-
-function drawGalaxy(){
-
- ctx.clearRect(0,0,width,height);
-
- particles.forEach(p=>{
-
-  p.x+=p.speedX;
-  p.y-=p.speedY;
-
-  if(p.y<-5){
-   p.y=height+5;
-   p.x=Math.random()*width;
-  }
-
-  if(p.x<-5)p.x=width+5;
-  if(p.x>width+5)p.x=-5;
-
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-
-  ctx.fillStyle="rgba(255,30,30,"+p.alpha+")";
-  ctx.shadowBlur=12;
-  ctx.shadowColor="#ff0000";
-  ctx.fill();
-  ctx.shadowBlur=0;
-
- });
-
- requestAnimationFrame(drawGalaxy);
-}
-
-window.addEventListener("resize",resizeCanvas);
-
-resizeCanvas();
-drawGalaxy();
-
+function closePopup(){document.getElementById("overlay").classList.remove("show")}
+function outsideClose(event){if(event.target.id==="overlay")closePopup()}
+function openMenu(){closePopup();document.getElementById("menuPage").style.display="block"}
+function closeMenu(){document.getElementById("menuPage").style.display="none"}
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closePopup();closeMenu()}});
 </script>
-
 </body>
 </html>

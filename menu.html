@@ -1,139 +1,365 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>MK Main Menu</title>
-  
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      color: white;
-      background:
-        radial-gradient(circle at top, #192d5b, transparent 55%),
-        #030611;
-    }
-    
-    .menu {
-      width: 100%;
-      max-width: 430px;
-      padding: 35px 25px;
-      text-align: center;
-      background: #ffffff0b;
-      border: 1px solid #ffffff25;
-      border-radius: 25px;
-      backdrop-filter: blur(15px);
-      box-shadow: 0 0 40px #006eff30;
-    }
-    
-    .logo {
-      font-size: 55px;
-      font-weight: 900;
-      color: #ffd45c;
-      text-shadow: 0 0 25px #ffb700;
-      margin-bottom: 15px;
-    }
-    
-    h1 {
-      font-size: 30px;
-      letter-spacing: 2px;
-    }
-    
-    .subtitle {
-      color: #9caed0;
-      margin: 12px 0 30px;
-      font-size: 13px;
-    }
-    
-    .menu-btn {
-      display: block;
-      width: 100%;
-      padding: 19px;
-      margin: 17px 0;
-      border-radius: 14px;
-      text-decoration: none;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      border: 1px solid #ffffff30;
-      transition: .3s;
-    }
-    
-    .menu-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 25px #00bfff88;
-    }
-    
-    .one {
-      background: linear-gradient(100deg, #007bce, #1749a8);
-    }
-    
-    .two {
-      background: linear-gradient(100deg, #6339d4, #34218b);
-    }
-    
-    .three {
-      background: linear-gradient(100deg, #a52cbd, #531b91);
-    }
-    
-    .footer {
-      color: #7588aa;
-      font-size: 11px;
-      margin-top: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK Main Menu | Luxury Royal</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  color:#24170f;
+  background:
+    radial-gradient(ellipse at 15% 15%,#fff9ef 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#ffc89f 0%,transparent 45%),
+    linear-gradient(135deg,#fff0df,#ffdfc5,#ffeede);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px 15px;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#f28a42,transparent),
+    radial-gradient(2px 2px at 100px 120px,#fff,transparent),
+    radial-gradient(1px 1px at 200px 80px,#e8782c,transparent),
+    radial-gradient(2px 2px at 300px 200px,#fff,transparent);
+  background-size:350px 300px;
+  animation:stars 18s linear infinite;
+  opacity:.35;
+}
+
+@keyframes stars{
+  from{transform:translateY(0)}
+  to{transform:translateY(-300px)}
+}
+
+.menu{
+  width:100%;
+  max-width:460px;
+  position:relative;
+  z-index:2;
+  padding:32px 23px 25px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:28px;
+  background:rgba(255,248,239,.78);
+  backdrop-filter:blur(18px);
+  box-shadow:
+    0 15px 45px rgba(180,93,37,.17),
+    0 5px 15px rgba(255,255,255,.8),
+    inset 0 0 30px rgba(255,255,255,.7);
+  animation:appear 1s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(35px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.crown{
+  width:100px;
+  height:100px;
+  margin:0 auto 15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:52px;
+  border-radius:50%;
+  color:#fff1b9;
+  background:linear-gradient(145deg,#ff9b45,#e95b08);
+  border:2px solid #ffc66e;
+  box-shadow:
+    0 0 15px rgba(255,126,38,.4),
+    0 0 35px rgba(255,195,52,.3),
+    inset 0 0 20px rgba(255,255,255,.2);
+  animation:crownGlow 3s infinite alternate;
+}
+
+@keyframes crownGlow{
+  from{transform:translateY(0);box-shadow:0 0 15px #ffad68}
+  to{transform:translateY(-5px);box-shadow:0 0 30px #ff8b35,0 0 45px #ffc66e}
+}
+
+.brand{
+  font-family:'Orbitron',sans-serif;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:#26180f;
+  background:linear-gradient(90deg,#3b2416,#e85b0b,#a84a13);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.line{
+  width:130px;
+  height:3px;
+  margin:13px auto;
+  background:linear-gradient(90deg,transparent,#ff8a35,#f5b16d,transparent);
+}
+
+h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:29px;
+  letter-spacing:3px;
+  margin:17px 0 9px;
+  color:#24170f;
+  text-shadow:0 2px 5px rgba(255,150,75,.2);
+}
+
+.subtitle{
+  color:#72513d;
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:24px;
+}
+
+.menu-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.menu-btn{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:17px 19px;
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.5px;
+  border-radius:15px;
+  border:1px solid #ffb16e;
+  background:linear-gradient(110deg,#ff9c42,#ed5b08);
+  box-shadow:
+    0 7px 18px rgba(226,91,12,.22),
+    inset 0 1px 2px rgba(255,255,255,.5);
+  overflow:hidden;
+  transition:.35s ease;
+}
+
+.menu-btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:skewX(-25deg);
+  transition:.6s;
+}
+
+.menu-btn:hover::before{
+  left:150%;
+}
+
+.menu-btn:hover{
+  transform:translateY(-4px) scale(1.02);
+  border-color:#ffbd7d;
+  box-shadow:0 10px 25px rgba(231,91,9,.35);
+}
+
+.menu-btn:nth-child(2){
+  border-color:#ffbd7d;
+  background:linear-gradient(110deg,#ffad56,#ed680e);
+}
+
+.menu-btn:nth-child(3){
+  border-color:#ffc18a;
+  background:linear-gradient(110deg,#f58a39,#d94e08);
+}
+
+.menu-btn:nth-child(4){
+  border-color:#ffbd7d;
+  background:linear-gradient(110deg,#ff9c42,#e85b0b);
+}
+
+.btn-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.btn-icon{
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  font-size:18px;
+  color:#e85b0b;
+  background:rgba(255,255,255,.9);
+}
+
+.arrow{
+  font-size:20px;
+  color:#fff4d9;
+}
+
+.footer{
+  margin-top:25px;
+  padding-top:17px;
+  border-top:1px solid rgba(211,126,67,.25);
+  color:#86654e;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.footer span{
+  color:#e85b0b;
+}
+
+.profile-area{
+  margin:0 auto 22px;
+  text-align:center;
+}
+
+.profile-ring{
+  width:125px;
+  height:125px;
+  margin:auto;
+  padding:5px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ffc66e,#ff7625,#ffe2b5,#ff9b45);
+  box-shadow:0 0 20px rgba(255,126,38,.4),0 0 35px rgba(255,188,95,.3);
+  animation:profileGlow 3s infinite alternate;
+}
+
+.profile-pic{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #fff6eb;
+}
+
+.profile-name{
+  margin-top:13px;
+  color:#342014;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.profile-username{
+  color:#a65a2c;
+  font-size:12px;
+  margin-top:4px;
+}
+
+.profile-crown{
+  color:#e87822;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:9px;
+}
+
+@keyframes profileGlow{
+  from{box-shadow:0 0 15px rgba(255,126,38,.35)}
+  to{box-shadow:0 0 30px #ffbd70,0 0 45px rgba(255,126,38,.4)}
+}
+
+@media(max-width:400px){
+  .menu{padding:27px 15px 20px}
+  .brand{font-size:19px}
+  h1{font-size:25px}
+  .menu-btn{font-size:12px;padding:15px 12px}
+}
+
+</style>
 </head>
 
 <body>
-  
-  <div class="menu">
-    
-    <div class="logo">♛Malik Uzair Mk♛</div>
-    
-    <h1>MAIN MENU</h1>
-    
-    <p class="subtitle">
-      Welcome to Malik Uzair Mk
-      <br>Choose Your Destination
-    </p>
-    
-    <a href="malik.html" class="menu-btn one">
-      01 | website learning 
-    </a>
-    
-    <a href="malik3.html" class="menu-btn two">
-      02 | Api keys
-    </a>
-    
-    <a href="malik2.html" class="menu-btn three">
-      03 | Android Phone Rats
-    </a>
-    
-        <a href="malikUzairmk.html" class="menu-btn three">
-      03 | Soon 🔜 🙂 
-        </a>
-    
-    <div class="footer">
-      © 2026 Malik Uzair Mk
-      <br>All Rights Reserved
-    </div>
-    
-  </div>
-  
-</body>
 
+<div class="menu">
+
+<div class="profile-area">
+  <div class="profile-ring">
+    <img
+      src="https://i.pravatar.cc/300?img=12"
+      alt="Malik Uzair Mk Profile"
+      class="profile-pic"
+    >
+  </div>
+
+  <div class="profile-name">MALIK UZAIR MK</div>
+  <div class="profile-crown">♛ ROYAL CREATOR ♛</div>
+</div>
+
+  <div class="brand">MALIK UZAIR MK</div>
+
+  <div class="line"></div>
+
+  <h1>MAIN MENU</h1>
+
+  <p class="subtitle">
+    Welcome To My Digital World ✨<br>
+    Choose Your Destination
+  </p>
+
+  <div class="menu-buttons">
+
+    <a href="malik.html" class="menu-btn">
+      <span class="btn-left">
+        <span class="btn-icon">🌐</span>
+        <span>01 | website learning</span>
+      </span>
+      <span class="arrow">➜</span>
+    </a>
+
+    <a href="malik3.html" class="menu-btn">
+      <span class="btn-left">
+        <span class="btn-icon">🔑</span>
+        <span>02 | Api keys</span>
+      </span>
+      <span class="arrow">➜</span>
+    </a>
+
+    <a href="malik2.html" class="menu-btn">
+      <span class="btn-left">
+        <span class="btn-icon">📱</span>
+        <span>03 | Android Phone Rats</span>
+      </span>
+      <span class="arrow">➜</span>
+    </a>
+
+    <a href="malikUzairmk.html" class="menu-btn">
+      <span class="btn-left">
+        <span class="btn-icon">🚀</span>
+        <span>03 | Soon 🔜 🙂</span>
+      </span>
+      <span class="arrow">➜</span>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    © 2026 <span>Malik Uzair Mk</span> • All Rights Reserved
+  </div>
+
+</div>
+
+</body>
 </html>
